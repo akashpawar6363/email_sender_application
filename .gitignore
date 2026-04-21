@@ -16,8 +16,10 @@ ENV/
 
 # Build artifacts
 build/
-dist/
-installer_output/
+dist/*
+installer_output/*
+!dist/main.exe
+!installer_output/RecruitersColdEmailSenderSetup.exe
 
 # PyInstaller generated files
 *.spec
