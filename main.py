@@ -68,6 +68,7 @@ class EmailApp:
         style.configure("TLabelframe.Label", background="#ffffff", foreground="#10324a", font=("Segoe UI Semibold", 10))
         style.configure("Title.TLabel", background="#e9eff5", foreground="#0b2d45", font=("Segoe UI Semibold", 22))
         style.configure("SubTitle.TLabel", background="#e9eff5", foreground="#486377", font=("Segoe UI", 10))
+        style.configure("Footer.TLabel", background="#e9eff5", foreground="#5f7688", font=("Segoe UI", 9))
         style.configure("Field.TLabel", background="#ffffff", foreground="#21455e", font=("Segoe UI", 10))
         style.configure("Hint.TLabel", background="#ffffff", foreground="#647d91", font=("Segoe UI", 9))
         style.configure("TButton", font=("Segoe UI", 10), padding=8)
@@ -231,6 +232,11 @@ class EmailApp:
         ).grid(row=2, column=0, columnspan=3, sticky="w", pady=(6, 0))
 
         template_section.columnconfigure(1, weight=1)
+
+        footer_frame = ttk.Frame(container, style="App.TFrame")
+        footer_frame.grid(row=3, column=0, sticky="ew", pady=(10, 0))
+        ttk.Label(footer_frame, text="© All Rights Reserved", style="Footer.TLabel").pack(side=tk.LEFT)
+        ttk.Label(footer_frame, text="Developed by - Akash Pawar", style="Footer.TLabel").pack(side=tk.RIGHT)
 
         container.columnconfigure(0, weight=1)
         container.rowconfigure(2, weight=1)
