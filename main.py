@@ -104,46 +104,31 @@ class EmailApp:
         form_section = ttk.LabelFrame(card, text="Campaign Details", padding=10)
         form_section.grid(row=0, column=0, sticky="nsew")
 
-        ttk.Label(form_section, text="Sender Email", style="Field.TLabel").grid(row=0, column=0, sticky="w", pady=6)
-        ttk.Entry(form_section, textvariable=self.sender_email_var, width=60).grid(
-            row=0, column=1, columnspan=3, sticky="ew", pady=6
+        left_panel = ttk.Frame(form_section, style="Card.TFrame")
+        left_panel.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
+
+        right_panel = ttk.Frame(form_section, style="Card.TFrame")
+        right_panel.grid(row=0, column=1, sticky="nsew", padx=(10, 0))
+
+        ttk.Label(left_panel, text="Sender Email", style="Field.TLabel").grid(row=0, column=0, sticky="w", pady=6)
+        ttk.Entry(left_panel, textvariable=self.sender_email_var, width=52).grid(
+            row=0, column=1, columnspan=2, sticky="ew", pady=6
         )
 
-        ttk.Label(form_section, text="App Password", style="Field.TLabel").grid(row=1, column=0, sticky="w", pady=6)
-        ttk.Entry(form_section, textvariable=self.app_password_var, show="*", width=60).grid(
-            row=1, column=1, columnspan=3, sticky="ew", pady=6
+        ttk.Label(left_panel, text="App Password", style="Field.TLabel").grid(row=1, column=0, sticky="w", pady=6)
+        ttk.Entry(left_panel, textvariable=self.app_password_var, show="*", width=52).grid(
+            row=1, column=1, columnspan=2, sticky="ew", pady=6
         )
 
-        ttk.Label(form_section, text="Recruiter Emails (comma/newline separated)", style="Field.TLabel").grid(
-            row=2, column=0, sticky="nw", pady=6
-        )
-        self.recruiter_text = tk.Text(
-            form_section,
-            height=5,
-            wrap=tk.WORD,
-            bg="#f8fbff",
-            fg="#112f44",
-            insertbackground="#112f44",
-            relief="solid",
-            borderwidth=1,
-            font=("Segoe UI", 10),
-            padx=8,
-            pady=8,
-        )
-        self.recruiter_text.grid(row=2, column=1, columnspan=2, sticky="nsew", pady=6)
-        recruiter_scrollbar = ttk.Scrollbar(form_section, orient=tk.VERTICAL, command=self.recruiter_text.yview)
-        recruiter_scrollbar.grid(row=2, column=3, sticky="ns", pady=6)
-        self.recruiter_text.configure(yscrollcommand=recruiter_scrollbar.set)
-
-        ttk.Label(form_section, text="Subject", style="Field.TLabel").grid(row=3, column=0, sticky="w", pady=6)
-        ttk.Entry(form_section, textvariable=self.subject_var, width=60).grid(
-            row=3, column=1, columnspan=3, sticky="ew", pady=6
+        ttk.Label(left_panel, text="Subject", style="Field.TLabel").grid(row=2, column=0, sticky="w", pady=6)
+        ttk.Entry(left_panel, textvariable=self.subject_var, width=52).grid(
+            row=2, column=1, columnspan=2, sticky="ew", pady=6
         )
 
-        ttk.Label(form_section, text="Email Body", style="Field.TLabel").grid(row=4, column=0, sticky="nw", pady=6)
+        ttk.Label(left_panel, text="Email Body", style="Field.TLabel").grid(row=3, column=0, sticky="nw", pady=6)
         self.body_text = tk.Text(
-            form_section,
-            height=18,
+            left_panel,
+            height=14,
             wrap=tk.WORD,
             bg="#f8fbff",
             fg="#112f44",
@@ -154,29 +139,52 @@ class EmailApp:
             padx=8,
             pady=8,
         )
-        self.body_text.grid(row=4, column=1, columnspan=2, sticky="nsew", pady=6)
-        body_scrollbar = ttk.Scrollbar(form_section, orient=tk.VERTICAL, command=self.body_text.yview)
-        body_scrollbar.grid(row=4, column=3, sticky="ns", pady=6)
+        self.body_text.grid(row=3, column=1, sticky="nsew", pady=6)
+        body_scrollbar = ttk.Scrollbar(left_panel, orient=tk.VERTICAL, command=self.body_text.yview)
+        body_scrollbar.grid(row=3, column=2, sticky="ns", pady=6)
         self.body_text.configure(yscrollcommand=body_scrollbar.set)
 
-        ttk.Label(form_section, text="Attachment", style="Field.TLabel").grid(row=5, column=0, sticky="w", pady=6)
-        ttk.Entry(form_section, textvariable=self.attachment_var, state="readonly", width=48).grid(
-            row=5, column=1, sticky="ew", pady=6
+        ttk.Label(right_panel, text="Recruiter Emails (comma/newline separated)", style="Field.TLabel").grid(
+            row=0, column=0, sticky="w", pady=(6, 2)
         )
-        ttk.Button(form_section, text="Browse", command=self.pick_attachment, width=12).grid(
-            row=5, column=2, sticky="w", padx=(8, 0), pady=6
+        self.recruiter_text = tk.Text(
+            right_panel,
+            height=8,
+            wrap=tk.WORD,
+            bg="#f8fbff",
+            fg="#112f44",
+            insertbackground="#112f44",
+            relief="solid",
+            borderwidth=1,
+            font=("Segoe UI", 10),
+            padx=8,
+            pady=8,
+        )
+        self.recruiter_text.grid(row=1, column=0, sticky="nsew", pady=(0, 8))
+        recruiter_scrollbar = ttk.Scrollbar(right_panel, orient=tk.VERTICAL, command=self.recruiter_text.yview)
+        recruiter_scrollbar.grid(row=1, column=1, sticky="ns", pady=(0, 8))
+        self.recruiter_text.configure(yscrollcommand=recruiter_scrollbar.set)
+
+        ttk.Label(right_panel, text="Attachment", style="Field.TLabel").grid(row=2, column=0, sticky="w", pady=(4, 2))
+        attachment_row = ttk.Frame(right_panel, style="Card.TFrame")
+        attachment_row.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(0, 8))
+        ttk.Entry(attachment_row, textvariable=self.attachment_var, state="readonly").pack(
+            side=tk.LEFT, fill=tk.X, expand=True
+        )
+        ttk.Button(attachment_row, text="Browse", command=self.pick_attachment, width=10).pack(
+            side=tk.LEFT, padx=(8, 0)
         )
 
-        ttk.Label(form_section, text="Interval (seconds)", style="Field.TLabel").grid(row=6, column=0, sticky="w", pady=6)
-        ttk.Entry(form_section, textvariable=self.interval_var, width=10).grid(
-            row=6, column=1, sticky="w", pady=6
-        )
-        ttk.Label(form_section, text="Minimum 5 seconds (auto-enforced)", style="Hint.TLabel").grid(
-            row=6, column=2, columnspan=2, sticky="w", padx=(10, 0), pady=6
+        ttk.Label(right_panel, text="Interval (seconds)", style="Field.TLabel").grid(row=4, column=0, sticky="w", pady=(2, 2))
+        interval_row = ttk.Frame(right_panel, style="Card.TFrame")
+        interval_row.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(0, 8))
+        ttk.Entry(interval_row, textvariable=self.interval_var, width=10).pack(side=tk.LEFT)
+        ttk.Label(interval_row, text="Minimum 5 seconds (auto-enforced)", style="Hint.TLabel").pack(
+            side=tk.LEFT, padx=(10, 0)
         )
 
-        btn_frame = ttk.Frame(form_section, style="Card.TFrame")
-        btn_frame.grid(row=7, column=0, columnspan=4, sticky="ew", pady=(12, 8))
+        btn_frame = ttk.Frame(right_panel, style="Card.TFrame")
+        btn_frame.grid(row=6, column=0, columnspan=2, sticky="ew", pady=(2, 6))
 
         self.send_btn = ttk.Button(
             btn_frame,
@@ -184,9 +192,9 @@ class EmailApp:
             style="Primary.TButton",
             command=self.on_send_clicked,
         )
-        self.send_btn.pack(side=tk.LEFT, padx=(0, 12))
+        self.send_btn.pack(side=tk.LEFT, padx=(0, 10))
 
-        ttk.Button(btn_frame, text="Clear Fields", command=self.clear_fields).pack(side=tk.LEFT, padx=(0, 12))
+        ttk.Button(btn_frame, text="Clear Fields", command=self.clear_fields).pack(side=tk.LEFT, padx=(0, 10))
         self.report_btn = ttk.Button(
             btn_frame,
             text="Open Report",
@@ -196,15 +204,15 @@ class EmailApp:
         )
         self.report_btn.pack(side=tk.LEFT)
 
-        self.progress_bar = ttk.Progressbar(form_section, orient=tk.HORIZONTAL, mode="determinate")
-        self.progress_bar.grid(row=8, column=0, columnspan=4, sticky="ew", pady=(10, 4))
+        self.progress_bar = ttk.Progressbar(right_panel, orient=tk.HORIZONTAL, mode="determinate")
+        self.progress_bar.grid(row=7, column=0, columnspan=2, sticky="ew", pady=(4, 3))
 
-        ttk.Label(form_section, textvariable=self.progress_text_var, style="Hint.TLabel").grid(
-            row=9, column=0, columnspan=4, sticky="w", pady=(0, 2)
+        ttk.Label(right_panel, textvariable=self.progress_text_var, style="Hint.TLabel").grid(
+            row=8, column=0, columnspan=2, sticky="w", pady=(0, 2)
         )
 
         template_section = ttk.LabelFrame(card, text="Template Manager", padding=10)
-        template_section.grid(row=1, column=0, sticky="ew", pady=(12, 0))
+        template_section.grid(row=1, column=0, sticky="ew", pady=(8, 0))
 
         ttk.Label(template_section, text="Template Name", style="Field.TLabel").grid(row=0, column=0, sticky="w", pady=4)
         ttk.Entry(template_section, textvariable=self.template_name_var, width=30).grid(
@@ -242,10 +250,14 @@ class EmailApp:
         container.rowconfigure(2, weight=1)
         card.columnconfigure(0, weight=1)
         card.rowconfigure(0, weight=1)
-        form_section.columnconfigure(1, weight=1)
-        form_section.columnconfigure(2, weight=1)
-        form_section.rowconfigure(2, weight=1)
-        form_section.rowconfigure(4, weight=4)
+        form_section.columnconfigure(0, weight=3)
+        form_section.columnconfigure(1, weight=2)
+        form_section.rowconfigure(0, weight=1)
+        left_panel.columnconfigure(1, weight=1)
+        left_panel.rowconfigure(3, weight=1, minsize=170)
+        right_panel.columnconfigure(0, weight=1)
+        right_panel.rowconfigure(1, weight=1, minsize=145)
+        attachment_row.columnconfigure(0, weight=1)
 
     def _sync_current_fields_to_config(self) -> None:
         self.config_data["sender_email"] = self.sender_email_var.get().strip()
