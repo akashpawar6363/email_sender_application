@@ -6,6 +6,7 @@ from email import encoders
 from email.mime.base import MIMEBase
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import formataddr
 from typing import Callable, Dict, List, Optional
 
 SMTP_SERVER = "smtp.gmail.com"
@@ -19,6 +20,7 @@ class EmailSender:
 
     def _build_message(
         self,
+        sender_name: str,
         sender_email: str,
         recipient_email: str,
         subject: str,
@@ -26,7 +28,7 @@ class EmailSender:
         attachment_path: Optional[str] = None,
     ) -> MIMEMultipart:
         message = MIMEMultipart()
-        message["From"] = sender_email
+        message["From"] = formataddr((sender_name.strip() or sender_email, sender_email))
         message["To"] = recipient_email
         message["Subject"] = subject
         message.attach(MIMEText(body, "plain", "utf-8"))
@@ -45,6 +47,7 @@ class EmailSender:
 
     def send_bulk_emails(
         self,
+        sender_name: str,
         sender_email: str,
         app_password: str,
         recipients: List[str],
@@ -68,6 +71,7 @@ class EmailSender:
                 for idx, recipient in enumerate(recipients, start=1):
                     try:
                         msg = self._build_message(
+                            sender_name=sender_name,
                             sender_email=sender_email,
                             recipient_email=recipient,
                             subject=subject,

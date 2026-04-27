@@ -38,6 +38,7 @@ def parse_recipient_emails(raw_text: str) -> List[str]:
 
 def _default_config() -> Dict[str, Any]:
     return {
+        "sender_name": "",
         "sender_email": "",
         "app_password": "",
         "subject": "",
@@ -50,6 +51,7 @@ def _default_config() -> Dict[str, Any]:
 def _normalize_template(raw_template: Any) -> Dict[str, str]:
     if not isinstance(raw_template, dict):
         return {
+            "sender_name": "",
             "sender_email": "",
             "app_password": "",
             "subject": "",
@@ -57,6 +59,7 @@ def _normalize_template(raw_template: Any) -> Dict[str, str]:
         }
 
     return {
+        "sender_name": str(raw_template.get("sender_name", "")),
         "sender_email": str(raw_template.get("sender_email", "")),
         "app_password": str(raw_template.get("app_password", "")),
         "subject": str(raw_template.get("subject", "")),
@@ -69,6 +72,7 @@ def _migrate_legacy_config(raw_data: Any) -> Dict[str, Any]:
     if not isinstance(raw_data, dict):
         return default_data
 
+    sender_name = str(raw_data.get("sender_name", ""))
     sender_email = str(raw_data.get("sender_email", ""))
     app_password = str(raw_data.get("app_password", ""))
     subject = str(raw_data.get("subject", ""))
@@ -83,8 +87,9 @@ def _migrate_legacy_config(raw_data: Any) -> Dict[str, Any]:
             if clean_name:
                 templates[clean_name] = _normalize_template(template_data)
 
-    if not templates and (sender_email or app_password or subject or body):
+    if not templates and (sender_name or sender_email or app_password or subject or body):
         templates["Default"] = {
+            "sender_name": sender_name,
             "sender_email": sender_email,
             "app_password": app_password,
             "subject": subject,
@@ -97,6 +102,7 @@ def _migrate_legacy_config(raw_data: Any) -> Dict[str, Any]:
         last_template = sorted(templates.keys(), key=str.lower)[0]
 
     return {
+        "sender_name": sender_name,
         "sender_email": sender_email,
         "app_password": app_password,
         "subject": subject,
@@ -124,6 +130,7 @@ def save_config(config_path: str, config_data: Dict[str, Any]) -> None:
     clean_data = _migrate_legacy_config(config_data)
 
     payload = {
+        "sender_name": clean_data.get("sender_name", ""),
         "sender_email": clean_data.get("sender_email", ""),
         "app_password": clean_data.get("app_password", ""),
         "subject": clean_data.get("subject", ""),
